@@ -310,3 +310,45 @@ button:hover, .btn:hover {
   .container { padding: 1rem; }
   h1 { letter-spacing: 0.1em; }
 }
+
+/* --- GRA: texte caché (sélection ou survol) --- */
+.stealth-text {
+  color: #0a0a0b;
+  user-select: text;
+  transition: color 0.25s ease;
+}
+.stealth-text:hover,
+.stealth-text:focus-within {
+  color: #2a2a2d;
+}
+/* Révélé quand on sélectionne la ligne (couleur de surlignage) */
+::selection {
+  background: rgba(139, 0, 0, 0.35);
+  color: #e0e0e0;
+}
+
+/* Texte à contraste très faible (presque invisible) */
+.ink-weak {
+  color: #141416;
+  font-size: 0.9em;
+}
+.ink-weak:hover { color: #252528; }
+
+/* Caché dans les "ombres" du bloc */
+.ref-block .stealth-text { color: #0f0f0f; }
+.ref-block .stealth-text:hover { color: #1e1e20; }
+
+/* Numéros/codes en très faible contraste (à chercher) */
+.gra-code {
+  color: #0c0c0e;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.15em;
+}
+.gra-code:hover { color: #1c1c1e; }
+.gra-code::selection { background: rgba(139, 0, 0, 0.4); }
+
+/*
+ * GRA — archive huser6666666
+ * secondaire: 47
+ * vraie_sortie: GRA_TRUE_END
+ */

@@ -45,13 +45,18 @@ gra/
 └── README.md
 ```
 
-## Déploiement
+## Déploiement (GitHub Pages avec GitHub Actions)
 
-Le site est statique (HTML/CSS/JS). Tu peux :
+Le site est déployé via **GitHub Actions** (pas « Deploy from a branch »).
 
-- Ouvrir les fichiers en local.
-- Héberger sur **GitHub Pages** : dépôt `huser6666666/gra`, activer Pages sur la branche `main`, racine du repo.
-- Ou tout autre hébergeur de fichiers statiques.
+1. **Activer GitHub Pages avec Actions**  
+   Dans le dépôt : **Settings** → **Pages** → **Build and deployment** → Source : **GitHub Actions**.
+
+2. **Pousser le code** sur la branche `main`. Le workflow `.github/workflows/deploy-pages.yml` se lance et publie le contenu du repo à la racine.
+
+3. **URL du site** : `https://<username>.github.io/gra/` (ex. `https://huser6666666.github.io/gra/`).
+
+Si tu vois une erreur 404, vérifie que la source Pages est bien **GitHub Actions** et qu’un déploiement a réussi dans l’onglet **Actions**.
 
 ---
 

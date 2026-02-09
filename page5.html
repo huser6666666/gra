@@ -19,6 +19,7 @@
       « GRA. C’est le nom de ce lieu. Pour sortir, tape exactement : GRA puis un tiret du bas puis le mot ESCAPE. Tout en majuscules. Comme un identifiant. »
       <br><br>
       — huser6666666
+      <p class="stealth-text" style="margin-top:0.75rem;">Il existe une autre sortie. Code : GRA_TRUE_END. Trouvable dans l’archive ou le CSS.</p>
     </div>
 
     <form id="form-final" class="form-puzzle">
@@ -46,11 +47,15 @@
       const err = document.getElementById('error-final');
       const expected = GRA.codes.final;
 
-      if (input.toUpperCase() === expected) {
+      const upper = input.toUpperCase();
+      if (upper === expected) {
         GRA.setProgress(5, ['final']);
         window.location.href = 'finale.html';
+      } else if (upper === GRA.codes.trueEnd) {
+        GRA.setProgress(5, ['final', 'true_end']);
+        window.location.href = 'true-end.html';
       } else {
-        err.textContent = 'Format : GRA_ESCAPE (tout en majuscules).';
+        err.textContent = 'Format : GRA_ESCAPE (tout en majuscules). Une autre sortie existe pour ceux qui fouillent.';
       }
     });
   </script>

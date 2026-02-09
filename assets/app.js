@@ -6,13 +6,14 @@
 const GRA = {
   storageKey: 'gra_progress',
   codes: {
-    ring: '1998',        // The Ring (film) year
-    room: '302',         // Silent Hill room / horror ref
-    tape: '7days',       // Ring: 7 days
+    ring: '1998',
+    room: '302',
+    tape: '7days',
     name: 'huser6666666',
-    jacob: 'ladder',     // Jacob's Ladder
-    number: '47',        // Shutter Island / random horror ref
-    final: 'GRA_ESCAPE'
+    jacob: 'ladder',
+    number: '47',
+    final: 'GRA_ESCAPE',
+    trueEnd: 'GRA_TRUE_END'
   },
 
   getProgress() {
