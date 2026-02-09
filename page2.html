@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRA — La ville dans la brume</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="container">
+    <h1 class="glitch-title" data-text="SILENT">SILENT</h1>
+
+    <p class="text">
+      La deuxième note de huser6666666 parle d’un endroit où la brume ne se lève jamais, et où la radio grésille quand <em>ils</em> approchent.
+    </p>
+
+    <div class="journal">
+      « Je ne suis pas censé être ici. La ville m’a attiré. Il y a un hôtel — pas celui qu’on croit, l’autre, où il a attendu son amour. Le numéro de la chambre où tout bascule : trois chiffres. »
+      <br><br>
+      — huser6666666
+    </div>
+
+    <div class="ref-block">
+      <h3>Référence — Jeu vidéo</h3>
+      <p><strong>Silent Hill 2</strong> — James Sunderland cherche Mary dans la ville. À l’hôtel Lakeview, une chambre en particulier revient sans cesse (numéro à 3 chiffres).</p>
+    </div>
+
+    <p class="text">
+      Entre le numéro de la chambre (3 chiffres) :
+    </p>
+
+    <form id="form-room" class="form-puzzle">
+      <input type="text" id="code-room" name="code" maxlength="3" placeholder="___" autocomplete="off" inputmode="numeric" pattern="[0-9]*">
+      <br>
+      <button type="submit">Entrer dans la chambre</button>
+      <p id="error-room" class="error-msg"></p>
+    </form>
+
+    <div class="terminal">
+      // Si tu n’as pas joué : la chambre du souvenir de James et Mary est 302.
+    </div>
+
+    <div class="progress-dots">
+      <span class="done"></span><span class="current"></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // Vérifier qu’on vient bien de l’étape 1 (optionnel : rediriger sinon)
+    const p = GRA.getProgress();
+    if (p.step < 1 && !p.unlocked.includes('ring')) {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('form-room').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('code-room').value.trim();
+      const err = document.getElementById('error-room');
+
+      if (GRA.validate(input, GRA.codes.room)) {
+        GRA.setProgress(2, ['room']);
+        window.location.href = 'page3.html';
+      } else {
+        err.textContent = 'Mauvaise chambre. Lakeview Hotel — 3 chiffres.';
+      }
+    });
+  </script>
+</body>
+</html>

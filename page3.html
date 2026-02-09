@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRA — Sept jours</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="container">
+    <h1 class="glitch-title" data-text="7 JOURS">7 JOURS</h1>
+
+    <p class="text">
+      La troisième épreuve revient à la cassette. huser6666666 a écrit : « Le délai qu’elle donne à sa victime. En anglais, deux mots, attachés, sans espace (exemple : sevendays). »
+    </p>
+
+    <div class="journal">
+      « Après la vidéo, tu as ce laps de temps pour passer le mal à un autre. Sinon, elle vient. Mot-clé : le délai en deux mots anglais, collés. »
+      <br><br>
+      — huser6666666
+    </div>
+
+    <div class="ref-block">
+      <h3>Référence — The Ring / Ringu</h3>
+      <p>Sadako (ou Samara dans le remake) annonce : « You will die in seven days ». Réponse attendue : <strong>deux mots en anglais, sans espace</strong> (tout en minuscules).</p>
+    </div>
+
+    <form id="form-tape" class="form-puzzle">
+      <input type="text" id="code-tape" name="code" placeholder="motdepasse" autocomplete="off" spellcheck="false">
+      <br>
+      <button type="submit">Soumettre</button>
+      <p id="error-tape" class="error-msg"></p>
+    </form>
+
+    <div class="progress-dots">
+      <span class="done"></span><span class="done"></span><span class="current"></span><span></span><span></span>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const p = GRA.getProgress();
+    if (p.step < 2 && !p.unlocked.includes('room')) {
+      window.location.href = 'page2.html';
+    }
+
+    document.getElementById('form-tape').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('code-tape').value.trim().toLowerCase();
+      const err = document.getElementById('error-tape');
+
+      if (GRA.validate(input, GRA.codes.tape)) {
+        GRA.setProgress(3, ['tape']);
+        window.location.href = 'page4.html';
+      } else {
+        err.textContent = 'Pas le bon mot. Pense à la phrase de la cassette : "die in ___ ___".';
+      }
+    });
+  </script>
+</body>
+</html>

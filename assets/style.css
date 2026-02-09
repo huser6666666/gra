@@ -1,0 +1,312 @@
+/* GRA - Horror ARG - huser6666666 */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --blood: #8b0000;
+  --dark: #0a0a0b;
+  --fog: #1a1a1d;
+  --ash: #2d2d30;
+  --pale: #c9c9c9;
+  --static: #0f0f0f;
+  --glitch-1: #ff0040;
+  --glitch-2: #00ff88;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Crimson Text', Georgia, serif;
+  background: var(--dark);
+  color: var(--pale);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* CRT / VHS overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+  z-index: 9997;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+h1, .title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: var(--blood);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 20px rgba(139,0,0,0.3);
+}
+
+.glitch-title {
+  position: relative;
+  animation: glitch 5s infinite;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-title::before {
+  color: var(--glitch-1);
+  animation: glitch-2 3s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translate(-2px, 2px);
+}
+
+.glitch-title::after {
+  color: var(--glitch-2);
+  animation: glitch-3 4s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  transform: translate(2px, -2px);
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-2px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 2px); }
+  98% { transform: translate(1px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0% { opacity: 0.8; transform: translate(-2px, 2px); }
+  20% { opacity: 0; transform: translate(2px, -2px); }
+  40% { opacity: 0.8; transform: translate(-2px, 2px); }
+  100% { opacity: 0.8; transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-3 {
+  0% { opacity: 0; transform: translate(2px, -2px); }
+  60% { opacity: 0.8; transform: translate(-2px, 2px); }
+  100% { opacity: 0.8; transform: translate(-2px, 2px); }
+}
+
+p, .text {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: #b0b0b0;
+}
+
+.typed {
+  border-right: 2px solid var(--blood);
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Inputs & buttons */
+input[type="text"],
+input[type="password"],
+textarea {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--fog);
+  border: 1px solid var(--ash);
+  color: var(--pale);
+  width: 100%;
+  max-width: 320px;
+  margin: 1rem 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blood);
+  box-shadow: 0 0 12px rgba(139,0,0,0.2);
+}
+
+button, .btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--blood);
+  color: var(--blood);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  margin-top: 0.5rem;
+}
+
+button:hover, .btn:hover {
+  background: var(--blood);
+  color: var(--dark);
+  box-shadow: 0 0 20px rgba(139,0,0,0.4);
+}
+
+.error-msg {
+  color: #ff4444;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  min-height: 1.5em;
+}
+
+/* Cards / journal entries */
+.journal {
+  background: var(--fog);
+  border-left: 4px solid var(--blood);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+}
+
+.terminal {
+  font-family: 'Share Tech Mono', monospace;
+  background: #0d0d0d;
+  padding: 1rem;
+  border: 1px solid var(--ash);
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  color: #00ff88;
+}
+
+.terminal::before {
+  content: '> ';
+  color: var(--blood);
+}
+
+/* Media refs blocks */
+.ref-block {
+  background: var(--static);
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 1px solid var(--ash);
+}
+
+.ref-block h3 {
+  font-size: 0.9rem;
+  color: var(--blood);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* Hidden / reveal */
+.hidden-content {
+  display: none;
+}
+
+.hidden-content.revealed {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Static noise bg option */
+.noise-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Progress indicator */
+.progress-dots {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  justify-content: center;
+}
+
+.progress-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ash);
+  transition: background 0.3s;
+}
+
+.progress-dots span.done {
+  background: var(--blood);
+}
+
+.progress-dots span.current {
+  background: var(--blood);
+  box-shadow: 0 0 10px var(--blood);
+}
+
+/* Links that look like text */
+.link-inline {
+  color: var(--blood);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--blood);
+  cursor: pointer;
+}
+
+.link-inline:hover {
+  text-shadow: 0 0 8px rgba(139,0,0,0.5);
+}
+
+/* Image with overlay */
+.creepy-img {
+  max-width: 100%;
+  border: 1px solid var(--ash);
+  margin: 1rem 0;
+  filter: contrast(1.1) brightness(0.85);
+}
+
+.vignette {
+  box-shadow: inset 0 0 80px 20px rgba(0,0,0,0.8);
+}
+
+/* Countdown / timer style */
+.countdown {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.5rem;
+  color: var(--blood);
+  letter-spacing: 0.1em;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container { padding: 1rem; }
+  h1 { letter-spacing: 0.1em; }
+}

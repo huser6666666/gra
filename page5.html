@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRA — Sortie</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="container">
+    <h1 class="glitch-title" data-text="DERNIÈRE PORTE">DERNIÈRE PORTE</h1>
+
+    <p class="text">
+      Dernière note de huser6666666. Il a écrit qu’il ne pouvait pas s’échapper sans laisser un <strong>mot de passe final</strong> — un code que lui seul et ceux qui ont tout suivi pourraient deviner.
+    </p>
+
+    <div class="journal">
+      « GRA. C’est le nom de ce lieu. Pour sortir, tape exactement : GRA puis un tiret du bas puis le mot ESCAPE. Tout en majuscules. Comme un identifiant. »
+      <br><br>
+      — huser6666666
+    </div>
+
+    <form id="form-final" class="form-puzzle">
+      <input type="text" id="code-final" name="code" placeholder="GRA_?????" autocomplete="off" spellcheck="false">
+      <br>
+      <button type="submit">Sortir</button>
+      <p id="error-final" class="error-msg"></p>
+    </form>
+
+    <div class="progress-dots">
+      <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="current"></span>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const p = GRA.getProgress();
+    if (p.step < 4 && !p.unlocked.includes('ladder')) {
+      window.location.href = 'page4.html';
+    }
+
+    document.getElementById('form-final').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('code-final').value.trim();
+      const err = document.getElementById('error-final');
+      const expected = GRA.codes.final;
+
+      if (input.toUpperCase() === expected) {
+        GRA.setProgress(5, ['final']);
+        window.location.href = 'finale.html';
+      } else {
+        err.textContent = 'Format : GRA_ESCAPE (tout en majuscules).';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRA — Vous avez 7 jours</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="container">
+    <h1 class="glitch-title" data-text="G.R.A.">G.R.A.</h1>
+
+    <p class="text">
+      Bienvenue. Ce site n’est pas un jeu. C’est une trace. Quelqu’un a laissé des fichiers ici — <strong>huser6666666</strong>. Il a regardé une cassette. Après ça, il a tout noté.
+    </p>
+
+    <div class="journal">
+      « Ils m’ont dit que si je ne transmets pas l’image à quelqu’un d’autre, je mourrai dans sept jours. Je ne veux pas disparaître comme les autres. Alors j’ai construit ce lieu. Si tu lis ceci, tu as peut-être déjà vu la vidéo toi aussi. Trouve l’année où tout a commencé — l’année du premier long métrage. Quatre chiffres. »
+      <br><br>
+      — huser6666666
+    </div>
+
+    <p class="text">
+      Référence : <em>Ringu</em> (リング) — le film qui a lancé la malédiction de la cassette. <strong>En quelle année est sorti ce film au Japon ?</strong> (4 chiffres)
+    </p>
+    <p class="text" style="font-size:0.85rem;color:#555;">
+      Les développeurs qui ouvrent la console peuvent y trouver des indices.
+    </p>
+
+    <div class="ref-block">
+      <h3>Indice — Film & jeu</h3>
+      <p>Vidéo maudite, téléphone, sept jours. Le remake américain est en 2002 ; nous, on cherche l’original.</p>
+    </div>
+
+    <form id="form-ring" class="form-puzzle">
+      <label for="code-ring">Année (4 chiffres)</label><br>
+      <input type="text" id="code-ring" name="code" maxlength="4" placeholder="____" autocomplete="off" inputmode="numeric" pattern="[0-9]*">
+      <br>
+      <button type="submit">Vérifier</button>
+      <p id="error-ring" class="error-msg"></p>
+    </form>
+
+    <div class="progress-dots">
+      <span class="current"></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    GRA.logSecret();
+
+    document.getElementById('form-ring').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('code-ring').value.trim();
+      const err = document.getElementById('error-ring');
+
+      if (GRA.validate(input, GRA.codes.ring)) {
+        GRA.setProgress(1, ['ring']);
+        err.textContent = '';
+        window.location.href = 'page2.html';
+      } else {
+        err.textContent = 'Mauvaise année. Cherche : Ringu, Japon.';
+      }
+    });
+  </script>
+</body>
+</html>

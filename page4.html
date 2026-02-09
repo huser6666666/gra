@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRA — L’échelle</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="container">
+    <h1 class="glitch-title" data-text="RÉALITÉ">RÉALITÉ</h1>
+
+    <p class="text">
+      Ici, les notes de huser6666666 deviennent confuses. Il parle d’un soldat qui ne sait plus ce qui est vrai, d’hôpitaux qui bougent, d’une <strong>échelle</strong> entre deux mondes — titre d’un film culte des années 90.
+    </p>
+
+    <div class="journal">
+      « Tu montes ou tu descends ? Dans le film, le titre en anglais c’est son nom, puis un objet : Jacob’s _____. Un seul mot. »
+      <br><br>
+      — huser6666666
+    </div>
+
+    <div class="ref-block">
+      <h3>Référence — Film</h3>
+      <p><strong>Jacob’s Ladder</strong> (1990) — Jacob Singer, Vietnam, hallucinations, hôpitaux. Le titre fait référence à l’échelle de Jacob (Bible). Réponse : le mot après l’apostrophe, en anglais, minuscules.</p>
+    </div>
+
+    <form id="form-ladder" class="form-puzzle">
+      <label for="code-ladder">Jacob's _____</label><br>
+      <input type="text" id="code-ladder" name="code" placeholder="un seul mot" autocomplete="off" spellcheck="false">
+      <br>
+      <button type="submit">Continuer</button>
+      <p id="error-ladder" class="error-msg"></p>
+    </form>
+
+    <p class="text" style="margin-top:2rem;">
+      <a href="page4b.html" class="link-inline">Une autre piste ?</a> (fausse porte — bon courage)
+    </p>
+
+    <div class="progress-dots">
+      <span class="done"></span><span class="done"></span><span class="done"></span><span class="current"></span><span></span>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const p = GRA.getProgress();
+    if (p.step < 3 && !p.unlocked.includes('tape')) {
+      window.location.href = 'page3.html';
+    }
+
+    document.getElementById('form-ladder').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('code-ladder').value.trim().toLowerCase();
+      const err = document.getElementById('error-ladder');
+
+      if (GRA.validate(input, GRA.codes.jacob)) {
+        GRA.setProgress(4, ['ladder']);
+        window.location.href = 'page5.html';
+      } else {
+        err.textContent = 'Pas le bon mot. Jacob’s _____ (objet du titre, en anglais).';
+      }
+    });
+  </script>
+</body>
+</html>
